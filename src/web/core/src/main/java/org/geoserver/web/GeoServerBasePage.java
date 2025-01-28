@@ -178,6 +178,16 @@ public class GeoServerBasePage extends WebPage implements IAjaxIndicatorAware {
             }
         }
 
+        // favicon
+        /* Overriding default geoserver behavior and implement georchestra root favicon
+         *  directly in html to allow custom scripts overriding more easily
+
+        if (faviconReference == null) {
+            faviconReference = new PackageResourceReference(GeoServerBasePage.class, "favicon.ico");
+        }
+        String faviconUrl = RequestCycle.get().urlFor(faviconReference, null).toString();
+        add(new ExternalLink("faviconLink", faviconUrl, null));*/
+
         // page title
         add(new Label("pageTitle", LambdaModel.of(this::getPageTitle)));
 
