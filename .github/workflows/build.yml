@@ -7,6 +7,8 @@ name: "geoserver"
 on:
   workflow_dispatch:
   push:
+    paths:
+      - "/**"
   pull_request:
 
 jobs:
@@ -82,7 +84,7 @@ jobs:
       env:
         ARTIFACTORY_TOKEN_REF: ${{ secrets.ARTIFACTORY_TOKEN }}
         ARTIFACTORY_USERNAME_REF: ${{ secrets.ARTIFACTORY_USERNAME }}
-      
+
     - name: "Update Docker Hub Description"
       if: github.ref == 'refs/heads/main' && github.repository == 'georchestra/geoserver' && github.actor != 'dependabot[bot]' && github.event_name != 'pull_request'
       uses: peter-evans/dockerhub-description@v4

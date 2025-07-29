@@ -8,10 +8,10 @@
 
 # Featured tags
 
-- `latest`, `3.0.x-georchestra` 
+- `latest`, `3.0.2-georchestra` 
 - `25.0.x` 
 - `24.0.x`
-- `geofence`, `3.0.x-georchestra-geofence`, 
+- `geofence`, `3.0.2-georchestra-geofence`, 
 - `25.0.x-geofence` 
 - `24.0.x-geofence`
 

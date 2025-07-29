@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.georchestra</groupId>
     <artifactId>geoserver-root</artifactId>
-    <version>3.0.0-georchestra</version>
+    <version>3.0.2-georchestra</version>
   </parent>
   <artifactId>geoserver-webapp</artifactId>
   <packaging>war</packaging>
@@ -97,6 +97,17 @@
     </dependency>
     <dependency>
       <groupId>org.geoserver.extension</groupId>
+      <groupId>org.geoserver</groupId>
+      <artifactId>gs-wfs</artifactId>
+      <version>${gs.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.geoserver</groupId>
+      <artifactId>gs-wms</artifactId>
+      <version>${gs.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.geoserver</groupId>
       <artifactId>gs-kml</artifactId>
       <version>${gs.version}</version>
     </dependency>
@@ -1173,6 +1184,23 @@
             <version>1.7</version>
             <executions>
               <execution>
+                <id>set-project-packageversion</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+                <configuration>
+                  <exportAntProperties>true</exportAntProperties>
+                  <target>
+                      <condition property="project.packageVersion"
+                        value="${build.closest.tag.name}.${maven.build.timestamp}~${build.commit.id.abbrev}"
+                        else="99.master.${maven.build.timestamp}~${build.commit.id.abbrev}">
+                      <matches string="${build.branch}" pattern="\d\.\d+\.\d-.*$" />
+                    </condition>
+                  </target>
+                </configuration>
+              </execution>
+              <execution>
                 <id>remove-useless-directories</id>
                 <phase>package</phase>
                 <configuration>
@@ -1215,6 +1243,7 @@
             <configuration>
               <packageName>${packageName}</packageName>
               <packageDescription>geOrchestra GeoServer</packageDescription>
+              <packageVersion>${project.packageVersion}</packageVersion>
               <packageVersion>${gs.version}.${maven.build.timestamp}~${build.commit.id.abbrev}</packageVersion>
               <packageDependencies>
                 <packageDependency>debconf</packageDependency>

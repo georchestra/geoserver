@@ -3,13 +3,13 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.georchestra</groupId>
   <artifactId>geoserver-root</artifactId>
-  <version>3.0.0-georchestra</version>
+  <version>3.0.2-georchestra</version>
   <packaging>pom</packaging>
   <name>GeoServer root module</name>
   <properties>
     <skipTests>true</skipTests>
-    <gs.version>3.0.0</gs.version>
-    <gt.version>35.0</gt.version>
+    <gs.version>3.0.2</gs.version>
+    <gt.version>35.0</gt.version> <!- TODO ->
     <jetty.version>12.1.10</jetty.version>
     <marlin.version>0.9.4.8</marlin.version>
     <packageDatadirScmVersion>master</packageDatadirScmVersion>
