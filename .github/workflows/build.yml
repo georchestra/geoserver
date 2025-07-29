@@ -10,6 +10,8 @@ on:
     paths:
       - "/**"
   pull_request:
+    paths:
+      - "/**"
 
 jobs:
   build:
