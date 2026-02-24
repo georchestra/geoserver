@@ -1243,7 +1243,6 @@
             <configuration>
               <packageName>${packageName}</packageName>
               <packageDescription>geOrchestra GeoServer</packageDescription>
-              <packageVersion>${project.packageVersion}</packageVersion>
               <packageVersion>${gs.version}.${maven.build.timestamp}~${build.commit.id.abbrev}</packageVersion>
               <packageDependencies>
                 <packageDependency>debconf</packageDependency>
