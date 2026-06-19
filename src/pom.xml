@@ -94,6 +94,7 @@
     <!-- ================================ -->
     <!-- Project version management       -->
     <!-- ================================ -->
+    <gs.version>3.0.2</gs.version>
     <gt.version>35.2</gt.version>
     <gwc.version>2.0.2</gwc.version>
     <spring.version>7.0.9</spring.version>
