@@ -570,6 +570,11 @@
         <version>2.14.0</version>
       </dependency>
       <dependency>
+        <groupId>com.googlecode.genericdao</groupId>
+        <artifactId>search-jpa-hibernate</artifactId>
+        <version>${hibernate-generic-dao-version}</version>
+      </dependency>
+      <dependency>
         <groupId>net.sf.opencsv</groupId>
         <artifactId>opencsv</artifactId>
         <version>2.3</version>
