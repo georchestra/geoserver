@@ -8,7 +8,7 @@
   </parent>
 
   <artifactId>gs-restconfig</artifactId>
-  <version>3.0.1-georchestra</version>
+  <version>3.0.2-georchestra</version>
 
   <dependencies>
     <dependency>
@@ -27,6 +27,7 @@
     <dependency>
       <groupId>org.geoserver</groupId>
       <artifactId>gs-main</artifactId>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
       <groupId>org.geoserver</groupId>
