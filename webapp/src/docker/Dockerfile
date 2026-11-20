@@ -1,6 +1,6 @@
-FROM jetty:9.4-jre17
+FROM jetty:12.0-jre17
 
-RUN java -jar "$JETTY_HOME/start.jar" --create-startd --add-to-start=jmx,jmx-remote,stats,jndi,http-forwarded
+RUN java -jar "$JETTY_HOME/start.jar" --create-startd --add-modules=ee10-deploy,ee10-plus,jmx,jmx-remote,forwarded
 
 COPY --chown=jetty:jetty . /
 

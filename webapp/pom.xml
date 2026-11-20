@@ -166,9 +166,10 @@
       <version>${gt.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-servlets</artifactId>
-      <version>9.4.41.v20210516</version>
+      <!-- provides the CrossOriginFilter used in src/docker/web.xml, matching the jetty:12.0 (ee10) docker image -->
+      <groupId>org.eclipse.jetty.ee10</groupId>
+      <artifactId>jetty-ee10-servlets</artifactId>
+      <version>12.0.36</version>
     </dependency>
     <!-- make sure we stick to the expected spring version (#3729) -->
     <dependency>
