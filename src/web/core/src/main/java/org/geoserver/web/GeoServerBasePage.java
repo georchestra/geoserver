@@ -156,15 +156,6 @@ public class GeoServerBasePage extends WebPage implements IAjaxIndicatorAware {
         // lookup for a pluggable favicon
         PackageResourceReference faviconReference = null;
         List<HeaderContribution> cssContribs = getGeoServerApplication().getBeansOfType(HeaderContribution.class);
-        String georchestraStylesheet =
-                getGeoServerApplication().getBean("georchestraStylesheet").toString();
-        if (StringUtils.isNotEmpty(georchestraStylesheet)) {
-            HeaderContribution georchestraStylesheetContribution = new HeaderContribution();
-            georchestraStylesheetContribution.setScope(this.getClass());
-            georchestraStylesheetContribution.setCSSFilename(georchestraStylesheet);
-            cssContribs.add(georchestraStylesheetContribution);
-        }
-
         for (HeaderContribution csscontrib : cssContribs) {
             try {
                 if (csscontrib.appliesTo(this)) {
@@ -236,20 +227,11 @@ public class GeoServerBasePage extends WebPage implements IAjaxIndicatorAware {
                     }
                 };
 
-                Image image;
-                if (info.getIcon() != null) {
-                    image = new Image(
-                            "link.icon", new PackageResourceReference(info.getComponentClass(), info.getIcon()));
-                } else {
-                    image = new Image(
-                            "link.icon",
-                            new PackageResourceReference(GeoServerBasePage.class, "img/icons/silk/door-in.png"));
-                }
+                WebComponent image = resolveLoginIcon(info);
 
                 loginForm.add(image);
                 if (info.getTitleKey() != null && !info.getTitleKey().isEmpty()) {
                     loginForm.add(new Label("link.label", new StringResourceModel(info.getTitleKey(), null, null)));
-                    image.add(AttributeModifier.replace("alt", new ParamResourceModel(info.getTitleKey(), null)));
                 } else {
                     loginForm.add(new Label("link.label", ""));
                 }
