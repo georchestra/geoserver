@@ -149,6 +149,14 @@
       <groupId>org.geotools</groupId>
       <artifactId>gt-geotiff</artifactId>
       <version>${gt.version}</version>
+      <exclusions>
+        <!-- as upstream (src/web/app/pom.xml): clashes with geofence-persistence's jakarta-classifier ehcache;
+             only gt-geotiff's opt-in COG support uses it -->
+        <exclusion>
+          <groupId>org.ehcache</groupId>
+          <artifactId>ehcache</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.geotools</groupId>
@@ -166,10 +174,10 @@
       <version>${gt.version}</version>
     </dependency>
     <dependency>
-      <!-- provides the CrossOriginFilter used in src/docker/web.xml, matching the jetty:12.0 (ee10) docker image -->
-      <groupId>org.eclipse.jetty.ee10</groupId>
-      <artifactId>jetty-ee10-servlets</artifactId>
-      <version>12.0.36</version>
+      <!-- provides the CrossOriginFilter used in src/docker/web.xml, matching the jetty:12.1 (ee11) docker image -->
+      <groupId>org.eclipse.jetty.ee11</groupId>
+      <artifactId>jetty-ee11-servlets</artifactId>
+      <version>${jetty.version}</version>
     </dependency>
     <!-- make sure we stick to the expected spring version (#3729) -->
     <dependency>
@@ -1174,23 +1182,6 @@
             <version>1.7</version>
             <executions>
               <execution>
-                <id>set-project-packageversion</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>run</goal>
-                </goals>
-                <configuration>
-                  <exportAntProperties>true</exportAntProperties>
-                  <target>
-                      <condition property="project.packageVersion"
-                        value="${gs.version}.${maven.build.timestamp}~${build.commit.id.abbrev}"
-                        else="99.master.${maven.build.timestamp}~${build.commit.id.abbrev}">
-                      <matches string="${build.branch}" pattern="\d\.\d+\.\d-.*$" />
-                    </condition>
-                  </target>
-                </configuration>
-              </execution>
-              <execution>
                 <id>remove-useless-directories</id>
                 <phase>package</phase>
                 <configuration>
@@ -1433,76 +1424,79 @@
         <packageName>georchestra-geoserver-geofence</packageName>
         <dockerGeoserverDatadirScmVersion>geofence</dockerGeoserverDatadirScmVersion>
         <dockerImageName>georchestra/geoserver:geofence-${project.parent.version}</dockerImageName>
-        <hibernate-spatial-version>1.1.3.2</hibernate-spatial-version>
-        <jdbc-postgis-version>1.3.3</jdbc-postgis-version>
+        <postgis.jdbc.version>1.3.3</postgis.jdbc.version>
+        <!-- keep in sync with hibernate-version in src/pom.xml -->
+        <hibernate-version>7.4.13.Final</hibernate-version>
       </properties>
+      <!-- aligned with the geofence + geofence-server profiles of upstream src/web/app/pom.xml (GEOS-12192):
+           GeoFence now runs on Hibernate 7 / Jakarta, its hibernate deps come transitively. -->
+      <dependencyManagement>
+        <dependencies>
+          <dependency>
+            <!-- Hibernate's HQL parser needs 4.13.x; Eclipse Imagen's Jiffle needs 4.7.1 and can't
+                 coexist with it, so Jiffle raster band-math breaks whenever this profile is active. -->
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-runtime</artifactId>
+            <version>4.13.2</version>
+          </dependency>
+          <!-- managed in upstream src/pom.xml, which this webapp does not inherit from: without it,
+               geofence-persistence -> ehcache:jakarta drags jaxb-runtime 2.3.0-b170127, whose
+               jaxb-api is only available on the (http, blocked) maven.java.net repository -->
+          <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>4.0.5</version>
+          </dependency>
+          <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <version>4.0.5</version>
+          </dependency>
+          <!-- same as upstream src/pom.xml (not inherited here): otherwise geofence 3.9-SNAPSHOT drags 7.4.8.
+               As upstream, hibernate-ant / hibernate-reveng are left unmanaged. -->
+          <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate-version}</version>
+          </dependency>
+          <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-jcache</artifactId>
+            <version>${hibernate-version}</version>
+          </dependency>
+          <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-spatial</artifactId>
+            <version>${hibernate-version}</version>
+          </dependency>
+        </dependencies>
+      </dependencyManagement>
       <dependencies>
         <dependency>
           <groupId>org.geoserver.extension</groupId>
           <artifactId>gs-geofence</artifactId>
           <version>${gs.version}</version>
-          <exclusions>
-            <exclusion>
-              <groupId>org.geoserver.geofence</groupId>
-              <artifactId>geofence-model</artifactId>
-            </exclusion>
-            <exclusion>
-              <groupId>com.vividsolutions</groupId>
-              <artifactId>jts</artifactId>
-            </exclusion>
-          </exclusions>
         </dependency>
         <dependency>
           <groupId>org.geoserver.extension</groupId>
           <artifactId>gs-geofence-server</artifactId>
           <version>${gs.version}</version>
-          <exclusions>
-            <exclusion>
-              <groupId>cglib</groupId>
-              <artifactId>cglib</artifactId>
-            </exclusion>
-            <exclusion>
-              <groupId>com.vividsolutions</groupId>
-              <artifactId>jts</artifactId>
-            </exclusion>
-            <exclusion>
-              <groupId>org.hibernate.javax.persistence</groupId>
-              <artifactId>hibernate-jpa-2.0-api</artifactId>
-            </exclusion>
-          </exclusions>
         </dependency>
-        <!-- These are needed in the GeoFence geOrchestra integration but not mandatory in default GF setups -->
-        <dependency>
-          <groupId>org.hibernatespatial</groupId>
-          <artifactId>hibernate-spatial-postgis</artifactId>
-          <version>${hibernate-spatial-version}</version>
-          <exclusions>
-            <exclusion>
-              <groupId>com.vividsolutions</groupId>
-              <artifactId>jts</artifactId>
-            </exclusion>
-          </exclusions>
-        </dependency>
+        <!-- postgresql driver comes with gt-jdbc-postgis -->
         <dependency>
           <groupId>org.postgis</groupId>
           <artifactId>postgis-jdbc</artifactId>
-          <version>${jdbc-postgis-version}</version>
+          <version>${postgis.jdbc.version}</version>
           <exclusions>
             <exclusion>
               <groupId>org.postgis</groupId>
               <artifactId>postgis-stubs</artifactId>
             </exclusion>
+            <exclusion>
+              <groupId>postgresql</groupId>
+              <artifactId>postgresql</artifactId>
+            </exclusion>
           </exclusions>
-        </dependency>
-        <dependency>
-          <groupId>org.hibernate.javax.persistence</groupId>
-          <artifactId>hibernate-jpa-2.1-api</artifactId>
-          <version>1.0.2.Final</version>
-        </dependency>
-        <dependency>
-          <groupId>org.springframework</groupId>
-          <artifactId>spring-orm</artifactId>
-          <version>4.2.5.RELEASE</version>
         </dependency>
       </dependencies>
     </profile>
