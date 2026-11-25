@@ -143,10 +143,10 @@
         -->
     </filter>
 
-    <!-- geOrchestra: CORS enabled by default in Jetty (Jetty 12 / ee10). The matching filter-mapping is further down. -->
+    <!-- geOrchestra: CORS enabled by default in Jetty (Jetty 12.1 / ee11). The matching filter-mapping is further down. -->
     <filter>
        <filter-name>cross-origin</filter-name>
-       <filter-class>org.eclipse.jetty.ee10.servlets.CrossOriginFilter</filter-class>
+       <filter-class>org.eclipse.jetty.ee11.servlets.CrossOriginFilter</filter-class>
        <init-param>
          <param-name>chainPreflight</param-name>
          <param-value>false</param-value>

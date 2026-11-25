@@ -1,6 +1,7 @@
-FROM jetty:12.0-jre17
+# GeoServer 3 requires Servlet 6.1 (Jakarta EE 11), i.e. Jetty 12.1 with the ee11 environment
+FROM jetty:12.1-jdk17
 
-RUN java -jar "$JETTY_HOME/start.jar" --create-startd --add-modules=ee10-deploy,ee10-plus,jmx,jmx-remote,forwarded
+RUN java -jar "$JETTY_HOME/start.jar" --create-startd --add-modules=ee11-deploy,ee11-plus,jmx,jmx-remote,forwarded
 
 COPY --chown=jetty:jetty . /
 
@@ -34,9 +35,10 @@ ENTRYPOINT [ "/docker-entrypoint.sh" ]
 
 ENV LD_LIBRARY_PATH=/mnt/geoserver_native_libs:/opt/libjpeg-turbo/lib64
 ENV GEOSERVER_FILESYSTEM_SANDBOX=/mnt/
+# GeoFence (3.0.2+) datasource configuration, only read when the geofence-server extension is installed
+ENV GEOFENCE_DATASOURCE_FILE=/etc/georchestra/geoserver/geofence/geofence-datasource.properties
 
 CMD ["sh", "-c", "exec java -Djava.io.tmpdir=/tmp/jetty \
--Dgeofence-ovr=file:/etc/georchestra/geoserver/geofence/geofence-datasource-ovr.properties \
 -Dgwc.context.suffix=gwc \
 -Dgeorchestra.datadir=/etc/georchestra \
 -DGEOSERVER_DATA_DIR=/mnt/geoserver_datadir \
