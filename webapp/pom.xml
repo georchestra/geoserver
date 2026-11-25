@@ -1423,7 +1423,7 @@
       <properties>
         <packageName>georchestra-geoserver-geofence</packageName>
         <dockerGeoserverDatadirScmVersion>geofence</dockerGeoserverDatadirScmVersion>
-        <dockerImageName>georchestra/geoserver:geofence-${project.parent.version}</dockerImageName>
+        <dockerImageName>georchestra/geoserver:${project.version}-geofence</dockerImageName>
         <postgis.jdbc.version>1.3.3</postgis.jdbc.version>
         <!-- keep in sync with hibernate-version in src/pom.xml -->
         <hibernate-version>7.4.13.Final</hibernate-version>
