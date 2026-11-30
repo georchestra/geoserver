@@ -29,7 +29,7 @@ jobs:
         server-password: ARTIFACTORY_TOKEN_REF
 
     - name: "Installing & checking formatting"
-      run: mvn --no-transfer-progress -B -P-all,geoserver,geofence -Dfmt.skip=true install -Dadditionalparam=-Xdoclint:none -DskipTests
+      run: mvn --no-transfer-progress -B -Pgeofence -Dfmt.skip=true install -Dadditionalparam=-Xdoclint:none -DskipTests
 
     - name: "Running tests"
       run: mvn --no-transfer-progress clean verify -Pit -Dfmt.skip=true -Dadditionalparam=-Xdoclint:none
@@ -42,12 +42,12 @@ jobs:
     - name: "Building docker image with native security"
       if: github.repository == 'georchestra/geoserver' && github.actor != 'dependabot[bot]'
       working-directory: webapp
-      run: mvn --no-transfer-progress clean package docker:build -Pdocker,log4j-logstash,sentry-log4j,${{ env.GEOSERVER_EXTENSION_PROFILES }} -DdockerImageName=georchestra/geoserver:${{ steps.version.outputs.VERSION }} -DskipTests
+      run: mvn --no-transfer-progress clean package docker:build -Pdocker,${{ env.GEOSERVER_EXTENSION_PROFILES }} -DdockerImageName=georchestra/geoserver:${{ steps.version.outputs.VERSION }} -DskipTests
 
     - name: "Building docker image with geofence"
       if: github.repository == 'georchestra/geoserver' && github.actor != 'dependabot[bot]'
       working-directory: webapp
-      run: mvn --no-transfer-progress clean package docker:build -Pdocker,${{ env.GEOSERVER_EXTENSION_PROFILES }},geofence,log4j-logstash,sentry-log4j -DdockerImageName=georchestra/geoserver:${{ steps.version.outputs.VERSION }}-geofence -DskipTests
+      run: mvn --no-transfer-progress clean package docker:build -Pdocker,${{ env.GEOSERVER_EXTENSION_PROFILES }},geofence -DdockerImageName=georchestra/geoserver:${{ steps.version.outputs.VERSION }}-geofence -DskipTests
 
     - name: "Logging in docker.io"
       uses: azure/docker-login@v2
