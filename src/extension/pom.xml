@@ -686,8 +686,9 @@
                 <configuration>
                   <outputDirectory>${project.build.directory}/html-template</outputDirectory>
                   <resources>
+                    <!-- geOrchestra specific: resource entry should map with our repository layout -->
                     <resource>
-                      <directory>${geoserverBaseDir}/release/src/markdown/html</directory>
+                      <directory>${geoserverBaseDir}/src/release/src/markdown/html</directory>
                       <filtering>true</filtering>
                     </resource>
                   </resources>
